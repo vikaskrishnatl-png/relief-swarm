@@ -1,0 +1,29 @@
+:root{--paper:#eef3f6;--surface:#fff;--ink:#13263b;--muted:#4a5d70;--water:#245f86;--warn:#8a5300;--flood:#b42318;--safe:#2e6b47;--line:#c9d5de}
+*{box-sizing:border-box}
+body{margin:0;font:1rem/1.55 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--ink);color:#fff;padding:.5rem 1rem;z-index:9}
+header{padding:1.5rem clamp(1rem,4vw,3rem);border-bottom:4px solid var(--water)}
+h1{margin:0;font-size:2rem;letter-spacing:-.02em}header p{margin:.25rem 0 0;color:var(--muted);max-width:60ch}
+h2{font-size:1.15rem;margin:0 0 .75rem}
+main{display:grid;gap:1.25rem;padding:1.25rem clamp(1rem,4vw,3rem);grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+section{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.25rem}
+.map,.wide{grid-column:1/-1}
+.map{display:grid;gap:1rem;grid-template-columns:minmax(0,2fr) minmax(240px,1fr)}.map h2{grid-column:1/-1}
+@media(max-width:720px){.map{grid-template-columns:1fr}}
+svg{width:100%;height:auto;background:#e3edf3;border-radius:4px}
+form{display:grid;grid-template-columns:auto 1fr;gap:.5rem .75rem;align-items:center;margin-bottom:1.25rem}
+label{font-weight:600}
+input,select,button{font:inherit;padding:.45rem .6rem;border:1px solid var(--muted);border-radius:4px;background:#fff;color:var(--ink);min-height:44px}
+button{grid-column:1/-1;background:var(--water);color:#fff;border-color:var(--water);font-weight:700;cursor:pointer}
+button:hover{background:var(--ink)}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}caption{text-align:left;font-weight:700;margin-bottom:.4rem}
+th,td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.clear{color:var(--safe)}.warning{color:var(--warn)}.flooded,.stalled{color:var(--flood);font-weight:700}.delivered{color:var(--muted)}.en_route{color:var(--water);font-weight:700}
+td button{min-height:36px;padding:.25rem .6rem}
+#log{margin:0;padding-left:1.25rem;max-height:320px;overflow-y:auto;font-size:.92rem}#log li{margin-bottom:.35rem}
+#status{font-weight:600;min-height:1.5em}#status.err{color:var(--flood)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#fleet{padding-left:1.25rem;margin:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

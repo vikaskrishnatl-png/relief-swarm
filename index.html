@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Relief Swarm coordinates emergency supply deliveries around flooded roads using cooperating AI agents.">
+<title>Relief Swarm: emergency supply coordination</title>
+<link rel="stylesheet" href="/static/styles.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <h1>Relief Swarm</h1>
+  <p>Weather, supply, fleet and route agents plan every delivery around flooded roads.</p>
+</header>
+<main id="main">
+  <section aria-labelledby="map-h" class="map">
+    <h2 id="map-h">Affected region</h2>
+    <svg id="map" viewBox="0 0 500 400" role="img" aria-labelledby="map-h map-desc"><desc id="map-desc">Road network. Zone status is listed in the table below.</desc></svg>
+    <table><caption>Zone status</caption><thead><tr><th scope="col">Zone</th><th scope="col">Rain (mm)</th><th scope="col">Status</th></tr></thead><tbody id="zones"></tbody></table>
+  </section>
+  <section aria-labelledby="req-h">
+    <h2 id="req-h">Request supplies</h2>
+    <form id="req-form">
+      <label for="dest">Deliver to</label><select id="dest" name="destination" required></select>
+      <label for="item">Supply</label>
+      <select id="item" name="item"><option>water</option><option>food</option><option>medicine</option><option>blankets</option></select>
+      <label for="qty">Quantity</label><input id="qty" name="quantity" type="number" min="1" max="10000" value="100" required>
+      <label for="prio">Priority</label>
+      <select id="prio" name="priority"><option value="critical">Critical</option><option value="high">High</option><option value="normal" selected>Normal</option></select>
+      <button type="submit">Plan delivery</button>
+    </form>
+    <h2 id="wx-h">Report rainfall</h2>
+    <form id="wx-form" aria-labelledby="wx-h">
+      <label for="wx-node">Zone</label><select id="wx-node" name="node" required></select>
+      <label for="wx-mm">Rainfall (mm, 100 or more floods roads)</label><input id="wx-mm" name="rainfall_mm" type="number" min="0" max="1000" value="150" required>
+      <button type="submit">Update weather</button>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+  </section>
+  <section aria-labelledby="disp-h" class="wide">
+    <h2 id="disp-h">Deliveries</h2>
+    <div class="scroll"><table><thead><tr><th scope="col">ID</th><th scope="col">Cargo</th><th scope="col">Priority</th><th scope="col">From</th><th scope="col">Vehicle</th><th scope="col">Route</th><th scope="col">ETA</th><th scope="col">Status</th><th scope="col"><span class="sr">Action</span></th></tr></thead><tbody id="dispatches"></tbody></table></div>
+    <p id="empty">No deliveries yet. Plan one above.</p>
+  </section>
+  <section aria-labelledby="brief-h">
+    <h2 id="brief-h">Situation briefing</h2>
+    <button id="brief-btn" type="button">Generate briefing</button>
+    <p id="brief" aria-live="polite"></p>
+    <h2 id="fleet-h">Fleet</h2>
+    <ul id="fleet"></ul>
+  </section>
+  <section aria-labelledby="log-h">
+    <h2 id="log-h">Agent activity</h2>
+    <ol id="log" aria-live="polite" aria-relevant="additions"></ol>
+  </section>
+</main>
+</body>
+</html>
